@@ -1,0 +1,291 @@
+:root {
+  color-scheme: dark;
+  --bg: #080e17;
+  --panel: #111d2b;
+  --line: #293b50;
+  --text: #edf4ff;
+  --muted: #9aacc1;
+  --blue: #287bff;
+  --red: #ed4652;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, Arial, sans-serif;
+}
+
+header {
+  height: 68px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c1522;
+  border-bottom: 1px solid var(--line);
+}
+
+header strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: .5px;
+}
+
+header strong span {
+  color: #75adff;
+}
+
+header small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 14px;
+}
+
+.stage {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(ellipse, #203348, #0b1420 75%);
+}
+
+canvas {
+  width: 100%;
+  height: 650px;
+  display: block;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud b {
+  padding: 8px 12px;
+  background: #09111ddd;
+  border: 1px solid #344a62;
+  border-radius: 8px;
+}
+
+.hud span {
+  font-size: 20px;
+}
+
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  color: #c1ccda;
+  font-size: 11px;
+  background: #09111dbb;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.card h2 {
+  font-size: 13px;
+  margin: 0 0 12px;
+  letter-spacing: .5px;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.team {
+  padding: 10px;
+  border-radius: 8px;
+  background: #1a293b;
+  font-size: 11px;
+}
+
+.team strong {
+  display: block;
+  font-size: 30px;
+}
+
+.team.red {
+  border-top: 3px solid var(--red);
+}
+
+.team.blue {
+  border-top: 3px solid var(--blue);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.meta b {
+  color: var(--text);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+button {
+  border: 1px solid #3b536e;
+  background: #20334a;
+  color: var(--text);
+  border-radius: 7px;
+  padding: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button.primary {
+  background: #1767d7;
+  border-color: #428bfa;
+}
+
+button.danger {
+  background: #4b202a;
+  border-color: #873b48;
+}
+
+.wide {
+  width: 100%;
+  margin: 3px 0 8px;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 180px;
+  margin: 0 auto 12px;
+}
+
+.pad span {
+  visibility: hidden;
+}
+
+.pad button {
+  font-size: 17px;
+  padding: 12px 4px;
+  touch-action: none;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #5ba0ff;
+}
+
+p#status {
+  min-height: 38px;
+  color: #c3d0df;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #778ba3;
+  font-size: 11px;
+  padding: 0 15px 16px;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 480px;
+  }
+
+  canvas {
+    height: 480px;
+  }
+
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  header {
+    padding: 0 12px;
+  }
+
+  header > small {
+    display: none;
+  }
+
+  main {
+    padding: 8px;
+  }
+
+  .stage {
+    min-height: 400px;
+  }
+
+  canvas {
+    height: 400px;
+  }
+
+  aside {
+    display: flex;
+  }
+}
