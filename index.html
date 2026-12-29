@@ -1,431 +1,87 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FEARLESS#24825 | FTC Simulator</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  overflow: hidden;
-  background: #080d17;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-#scene {
-  position: fixed;
-  inset: 0;
-}
-
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 65px;
-  background: rgba(8, 13, 23, 0.94);
-  border-bottom: 1px solid #25354b;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  z-index: 5;
-}
-
-.logo {
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #35a9ff;
-}
-
-.status {
-  font-size: 11px;
-  color: #53e4a0;
-}
-
-.panel {
-  position: fixed;
-  top: 85px;
-  left: 16px;
-  width: 220px;
-  padding: 16px;
-  border: 1px solid #293b55;
-  background: rgba(9, 16, 29, 0.94);
-  border-radius: 10px;
-  z-index: 4;
-}
-
-.panel h3 {
-  font-size: 13px;
-  margin: 0 0 15px;
-  color: #49b5ff;
-}
-
-.panel p {
-  color: #9eacc0;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-button {
-  width: 100%;
-  padding: 10px;
-  margin: 5px 0;
-  border: 1px solid #315778;
-  border-radius: 5px;
-  background: #142b43;
-  color: white;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #1765a0;
-}
-
-.info {
-  position: fixed;
-  bottom: 15px;
-  left: 15px;
-  padding: 10px 14px;
-  background: rgba(8, 13, 23, 0.9);
-  border: 1px solid #293b55;
-  border-radius: 7px;
-  color: #aebdd0;
-  font-size: 11px;
-  z-index: 4;
-}
-
-@media(max-width:600px) {
-  .panel {
-    width: 175px;
-    left: 8px;
-    top: 76px;
-  }
-
-  header {
-    padding: 0 10px;
-  }
-
-  .logo {
-    font-size: 12px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FEARLESS #24825 | BIOBUZZ Simulator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <header>
-  <div class="logo">
-    FEARLESS<span>#24825</span> | FTC SIMULATOR
+  <div>
+    <strong>FEARLESS<span>#24825</span> · FTC SIMULATOR</strong>
+    <small>BIOBUZZ 2026–2027 · PRACTICE BUILD</small>
   </div>
-  <div class="status">● 3D ARENA ONLINE</div>
+  <small>SIMULATION ONLY</small>
 </header>
 
-<div id="scene"></div>
-
-<div class="panel">
-  <h3>FIELD CONTROL</h3>
-
-  <p>
-    FIELD SIZE: 12 × 12 FT<br>
-    MODE: ARENA PREVIEW<br>
-    VERSION: 1.0
-  </p>
-
-  <button id="topView">Top View</button>
-  <button id="resetView">Reset Camera</button>
-  <button id="gridToggle">Hide Tile Lines</button>
-  <button id="fullScreen">Full Screen</button>
-
-  <p>
-    <b>Mouse controls</b><br>
-    Left drag: Rotate<br>
-    Right drag: Pan<br>
-    Scroll: Zoom
-  </p>
-</div>
-
-<div class="info">
-  FEARLESS#24825 · VIRTUAL FIELD · PHASE 1
-</div>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
-
-<script type="module">
-
-import * as THREE from "three";
-import { OrbitControls } from
-"three/addons/controls/OrbitControls.js";
-
-// SCENE
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101722);
-
-// CAMERA
-const camera = new THREE.PerspectiveCamera(
-  55,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
-
-camera.position.set(10, 9, 12);
-
-// RENDERER
-const renderer = new THREE.WebGLRenderer({
-  antialias: true
-});
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-
-document.getElementById("scene").appendChild(renderer.domElement);
-
-// CAMERA CONTROLS
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.target.set(0, 0, 0);
-controls.maxPolarAngle = Math.PI / 2.05;
-controls.minDistance = 5;
-controls.maxDistance = 30;
-
-// LIGHTS
-scene.add(new THREE.AmbientLight(0xffffff, 1.3));
-
-const sun = new THREE.DirectionalLight(0xffffff, 2.5);
-sun.position.set(7, 14, 8);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-scene.add(sun);
-
-// MATERIALS
-const floorMaterial = new THREE.MeshStandardMaterial({
-  color: 0x89939c,
-  roughness: 0.85
-});
-
-const wallMaterial = new THREE.MeshStandardMaterial({
-  color: 0x171d26,
-  roughness: 0.7
-});
-
-const lineMaterial = new THREE.MeshBasicMaterial({
-  color: 0x46515d
-});
-
-// FIELD SIZE: 12 FEET
-const SIZE = 12;
-const HALF = SIZE / 2;
-
-// MAIN FLOOR
-const floor = new THREE.Mesh(
-  new THREE.BoxGeometry(SIZE, 0.2, SIZE),
-  floorMaterial
-);
-
-floor.position.y = -0.1;
-floor.receiveShadow = true;
-scene.add(floor);
-
-// TILE LINES
-const tileLines = new THREE.Group();
-
-for (let i = -HALF; i <= HALF; i++) {
-
-  const vertical = new THREE.Mesh(
-    new THREE.BoxGeometry(0.012, 0.008, SIZE),
-    lineMaterial
-  );
-
-  vertical.position.set(i, 0.006, 0);
-  tileLines.add(vertical);
-
-  const horizontal = new THREE.Mesh(
-    new THREE.BoxGeometry(SIZE, 0.008, 0.012),
-    lineMaterial
-  );
-
-  horizontal.position.set(0, 0.006, i);
-  tileLines.add(horizontal);
-}
-
-scene.add(tileLines);
-
-// FIELD PERIMETER WALLS
-function makeWall(width, height, depth, x, y, z) {
-
-  const wall = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    wallMaterial
-  );
-
-  wall.position.set(x, y, z);
-  wall.castShadow = true;
-  wall.receiveShadow = true;
-  scene.add(wall);
-}
-
-const wallHeight = 0.85;
-const wallWidth = 0.15;
-
-// Four perimeter walls
-makeWall(SIZE, wallHeight, wallWidth, 0, wallHeight/2, -HALF);
-makeWall(SIZE, wallHeight, wallWidth, 0, wallHeight/2, HALF);
-
-makeWall(wallWidth, wallHeight, SIZE, -HALF, wallHeight/2, 0);
-makeWall(wallWidth, wallHeight, SIZE, HALF, wallHeight/2, 0);
-
-// CENTER MARKING
-const centerRing = new THREE.Mesh(
-  new THREE.RingGeometry(0.65, 0.68, 64),
-  new THREE.MeshBasicMaterial({
-    color: 0xe6e6e6,
-    side: THREE.DoubleSide
-  })
-);
-
-centerRing.rotation.x = -Math.PI / 2;
-centerRing.position.y = 0.012;
-scene.add(centerRing);
-
-// CENTER CROSS
-function makeLine(x1, z1, x2, z2) {
-
-  const points = [
-    new THREE.Vector3(x1, 0.015, z1),
-    new THREE.Vector3(x2, 0.015, z2)
-  ];
-
-  const geometry = new THREE.BufferGeometry()
-    .setFromPoints(points);
-
-  const line = new THREE.Line(
-    geometry,
-    new THREE.LineBasicMaterial({
-      color: 0xffffff
-    })
-  );
-
-  scene.add(line);
-}
-
-makeLine(-0.5, 0, 0.5, 0);
-makeLine(0, -0.5, 0, 0.5);
-
-// ARENA CORNER MARKERS
-const markerMaterial = new THREE.MeshStandardMaterial({
-  color: 0x2196f3,
-  emissive: 0x092d60
-});
-
-for (const x of [-5.7, 5.7]) {
-  for (const z of [-5.7, 5.7]) {
-
-    const marker = new THREE.Mesh(
-      new THREE.BoxGeometry(0.3, 0.12, 0.3),
-      markerMaterial
-    );
-
-    marker.position.set(x, 0.12, z);
-    scene.add(marker);
-  }
-}
-
-// GROUND
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(200, 200),
-  new THREE.MeshStandardMaterial({
-    color: 0x252d38
-  })
-);
-
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -0.23;
-ground.receiveShadow = true;
-scene.add(ground);
-
-// CAMERA BUTTONS
-document.getElementById("topView").onclick = () => {
-  camera.position.set(0, 18, 0.01);
-  controls.target.set(0, 0, 0);
-  controls.update();
-};
-
-document.getElementById("resetView").onclick = () => {
-  camera.position.set(10, 9, 12);
-  controls.target.set(0, 0, 0);
-  controls.update();
-};
-
-// TILE LINE VISIBILITY
-let linesVisible = true;
-
-document.getElementById("gridToggle").onclick = () => {
-
-  linesVisible = !linesVisible;
-  tileLines.visible = linesVisible;
-
-  document.getElementById("gridToggle").textContent =
-    linesVisible ? "Hide Tile Lines" : "Show Tile Lines";
-};
-
-// FULL SCREEN
-document.getElementById("fullScreen").onclick = () => {
-
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen();
-  } else {
-    document.exitFullscreen();
-  }
-};
-
-// RESIZE
-window.addEventListener("resize", () => {
-
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
-});
-
-// ANIMATION LOOP
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  controls.update();
-  renderer.render(scene, camera);
-}
-
-animate();
-
-</script>
-
+<main>
+  <section class="stage">
+    <canvas id="field" aria-label="Interactive BIOBUZZ field"></canvas>
+    <div class="hud">
+      <b>BIOBUZZ ARENA</b>
+      <b>MATCH <span id="clock">02:30</span></b>
+    </div>
+    <div class="hint">Drag to look around · WASD / arrow keys to drive</div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>ALLIANCE SCORE</h2>
+      <div class="scores">
+        <div class="team red">RED <strong id="redScore">0</strong></div>
+        <div class="team blue">BLUE <strong id="blueScore">0</strong></div>
+      </div>
+      <div class="meta">
+        <span id="phase">PRE-MATCH</span>
+        <span id="matchState">Ready</span>
+      </div>
+      <div class="buttons">
+        <button class="primary" id="start">Start match</button>
+        <button id="practice">Practice</button>
+        <button class="danger" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ROBOT DRIVE · BLUE</h2>
+      <div class="pad">
+        <span></span>
+        <button data-key="w">▲</button>
+        <span></span>
+        <button data-key="a">◀</button>
+        <button data-key="s">▼</button>
+        <button data-key="d">▶</button>
+      </div>
+      <label>Drive speed <b id="speedLabel">65%</b></label>
+      <input id="speed" type="range" min="20" max="100" value="65">
+    </section>
+
+    <section class="card">
+      <h2>MECHANISMS</h2>
+      <div class="meta"><span>Intake</span><b id="intakeState">OFF</b></div>
+      <button class="wide" id="intake">Toggle intake · I</button>
+      <div class="meta"><span>Flywheel</span><b id="flyState">OFF</b></div>
+      <button class="wide" id="fly">Toggle flywheel · F</button>
+      <label>Launcher angle <b id="angleLabel">35°</b></label>
+      <input id="angle" type="range" min="15" max="65" value="35">
+      <button class="wide primary" id="launch">Launch POLLEN · Space</button>
+    </section>
+
+    <section class="card">
+      <h2>STATUS</h2>
+      <p id="status">Ready. Start a match or practice.</p>
+      <div class="meta"><span>Collected POLLEN</span><b id="collected">0</b></div>
+      <div class="meta"><span>Launched POLLEN</span><b id="launched">0</b></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  Practice visualization only. Geometry, physics and scoring are simplified;
+  use the official FTC manual for competition decisions.
+</footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
